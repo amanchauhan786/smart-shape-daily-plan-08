@@ -1,8 +1,9 @@
 
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dumbbell, Utensils, Calendar, Download } from "lucide-react";
+import { Dumbbell, Utensils, Calendar, Download, Zap, Target, Trophy, Clock } from "lucide-react";
 import UserProfileForm from "@/components/UserProfileForm";
 import DailyPlan from "@/components/DailyPlan";
 import { UserProfile, FitnessPlan } from "@/types/fitness";
@@ -362,96 +363,206 @@ IMPORTANT:
 
   if (!userProfile) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-8">
-            <h1 className="text-4xl font-bold text-gray-900 mb-4">Smart Gym Assistant</h1>
-            <p className="text-xl text-gray-600">Get your personalized fitness and meal plan powered by AI</p>
-          </div>
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+        {/* Hero Section */}
+        <div className="relative overflow-hidden">
+          <div className="absolute inset-0 bg-black/20"></div>
+          <div 
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{
+              backgroundImage: "url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')"
+            }}
+          ></div>
           
-          <div className="grid md:grid-cols-3 gap-6 mb-8">
-            <Card>
-              <CardHeader className="text-center">
-                <Dumbbell className="w-12 h-12 mx-auto text-blue-600 mb-2" />
-                <CardTitle>Custom Workouts</CardTitle>
-                <CardDescription>Tailored exercises based on your equipment and goals</CardDescription>
-              </CardHeader>
-            </Card>
+          <div className="relative z-10 max-w-7xl mx-auto px-4 py-20">
+            <div className="text-center mb-12">
+              <div className="flex justify-center items-center mb-6">
+                <div className="bg-gradient-to-r from-orange-500 to-red-500 p-3 rounded-full mr-4">
+                  <Dumbbell className="w-8 h-8 text-white" />
+                </div>
+                <h1 className="text-5xl font-bold bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent">
+                  FitForge AI
+                </h1>
+              </div>
+              <h2 className="text-4xl font-bold text-white mb-6">
+                Transform Your Body with AI-Powered Fitness
+              </h2>
+              <p className="text-xl text-gray-200 max-w-2xl mx-auto leading-relaxed">
+                Get personalized workout routines and meal plans designed by artificial intelligence 
+                to help you achieve your fitness goals faster than ever before.
+              </p>
+            </div>
             
-            <Card>
-              <CardHeader className="text-center">
-                <Utensils className="w-12 h-12 mx-auto text-green-600 mb-2" />
-                <CardTitle>Meal Planning</CardTitle>
-                <CardDescription>Balanced nutrition adapted to your dietary preferences</CardDescription>
-              </CardHeader>
-            </Card>
-            
-            <Card>
-              <CardHeader className="text-center">
-                <Calendar className="w-12 h-12 mx-auto text-purple-600 mb-2" />
-                <CardTitle>Daily Schedule</CardTitle>
-                <CardDescription>Organized plan with timing and detailed instructions</CardDescription>
-              </CardHeader>
-            </Card>
+            {/* Feature Cards */}
+            <div className="grid md:grid-cols-4 gap-6 mb-12">
+              <Card className="bg-white/10 backdrop-blur-lg border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105">
+                <CardHeader className="text-center pb-4">
+                  <div className="bg-gradient-to-r from-blue-500 to-cyan-500 p-3 rounded-full w-fit mx-auto mb-4">
+                    <Dumbbell className="w-6 h-6 text-white" />
+                  </div>
+                  <CardTitle className="text-white text-lg">Smart Workouts</CardTitle>
+                  <CardDescription className="text-gray-300 text-sm">
+                    AI-generated exercises tailored to your equipment and fitness level
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+              
+              <Card className="bg-white/10 backdrop-blur-lg border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105">
+                <CardHeader className="text-center pb-4">
+                  <div className="bg-gradient-to-r from-green-500 to-emerald-500 p-3 rounded-full w-fit mx-auto mb-4">
+                    <Utensils className="w-6 h-6 text-white" />
+                  </div>
+                  <CardTitle className="text-white text-lg">Nutrition Plans</CardTitle>
+                  <CardDescription className="text-gray-300 text-sm">
+                    Personalized meal plans that fit your dietary preferences and goals
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+              
+              <Card className="bg-white/10 backdrop-blur-lg border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105">
+                <CardHeader className="text-center pb-4">
+                  <div className="bg-gradient-to-r from-purple-500 to-pink-500 p-3 rounded-full w-fit mx-auto mb-4">
+                    <Target className="w-6 h-6 text-white" />
+                  </div>
+                  <CardTitle className="text-white text-lg">Goal Tracking</CardTitle>
+                  <CardDescription className="text-gray-300 text-sm">
+                    Track your progress and adjust plans based on your achievements
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+
+              <Card className="bg-white/10 backdrop-blur-lg border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105">
+                <CardHeader className="text-center pb-4">
+                  <div className="bg-gradient-to-r from-yellow-500 to-orange-500 p-3 rounded-full w-fit mx-auto mb-4">
+                    <Zap className="w-6 h-6 text-white" />
+                  </div>
+                  <CardTitle className="text-white text-lg">Instant Results</CardTitle>
+                  <CardDescription className="text-gray-300 text-sm">
+                    Get your complete fitness plan generated in seconds with AI
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            </div>
+
+            {/* Stats Section */}
+            <div className="grid md:grid-cols-3 gap-8 mb-12">
+              <div className="text-center">
+                <div className="bg-gradient-to-r from-orange-500 to-red-500 p-4 rounded-full w-fit mx-auto mb-4">
+                  <Trophy className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="text-3xl font-bold text-white mb-2">10,000+</h3>
+                <p className="text-gray-300">Success Stories</p>
+              </div>
+              <div className="text-center">
+                <div className="bg-gradient-to-r from-blue-500 to-cyan-500 p-4 rounded-full w-fit mx-auto mb-4">
+                  <Clock className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="text-3xl font-bold text-white mb-2">24/7</h3>
+                <p className="text-gray-300">AI Availability</p>
+              </div>
+              <div className="text-center">
+                <div className="bg-gradient-to-r from-green-500 to-emerald-500 p-4 rounded-full w-fit mx-auto mb-4">
+                  <Target className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="text-3xl font-bold text-white mb-2">95%</h3>
+                <p className="text-gray-300">Goal Achievement</p>
+              </div>
+            </div>
           </div>
-          
-          <UserProfileForm onSubmit={handleProfileSubmit} />
+        </div>
+
+        {/* Form Section */}
+        <div className="bg-white py-20">
+          <div className="max-w-4xl mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">Start Your Transformation Today</h2>
+              <p className="text-lg text-gray-600">Answer a few questions and get your personalized plan instantly</p>
+            </div>
+            <UserProfileForm onSubmit={handleProfileSubmit} />
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex justify-between items-center mb-8">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Your Daily Plan</h1>
-            <p className="text-gray-600">Personalized for {userProfile.name}</p>
-          </div>
-          
-          <div className="flex gap-4">
-            <Button 
-              variant="outline" 
-              onClick={() => setUserProfile(null)}
-            >
-              Edit Profile
-            </Button>
-            {currentPlan && (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+      {/* Header */}
+      <div className="bg-white shadow-sm border-b">
+        <div className="max-w-7xl mx-auto px-4 py-6">
+          <div className="flex justify-between items-center">
+            <div className="flex items-center">
+              <div className="bg-gradient-to-r from-orange-500 to-red-500 p-2 rounded-lg mr-3">
+                <Dumbbell className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">
+                  FitForge AI
+                </h1>
+                <p className="text-sm text-gray-600">Your AI Fitness Coach</p>
+              </div>
+            </div>
+            
+            <div className="flex gap-3">
               <Button 
-                className="flex items-center gap-2"
-                onClick={handleDownloadPDF}
-                disabled={isGeneratingPDF}
+                variant="outline" 
+                onClick={() => setUserProfile(null)}
+                className="border-gray-300 hover:bg-gray-50"
               >
-                <Download className="w-4 h-4" />
-                {isGeneratingPDF ? 'Generating PDF...' : 'Download PDF'}
+                Edit Profile
               </Button>
-            )}
+              {currentPlan && (
+                <Button 
+                  className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white flex items-center gap-2"
+                  onClick={handleDownloadPDF}
+                  disabled={isGeneratingPDF}
+                >
+                  <Download className="w-4 h-4" />
+                  {isGeneratingPDF ? 'Generating PDF...' : 'Download Plan'}
+                </Button>
+              )}
+            </div>
           </div>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 py-8">
+        <div className="mb-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-2">Your Personalized Plan</h2>
+          <p className="text-gray-600">Customized for {userProfile.name} • Generated by AI</p>
         </div>
 
         {isGeneratingPlan ? (
-          <Card>
-            <CardContent className="flex items-center justify-center py-12">
+          <Card className="bg-white shadow-lg">
+            <CardContent className="flex items-center justify-center py-16">
               <div className="text-center">
-                <div className="animate-spin w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full mx-auto mb-4"></div>
-                <p className="text-lg">AI is creating your personalized plan...</p>
-                <p className="text-sm text-gray-600 mt-2">This may take a few moments</p>
+                <div className="relative mb-6">
+                  <div className="animate-spin w-12 h-12 border-4 border-orange-200 border-t-orange-500 rounded-full mx-auto"></div>
+                  <Zap className="w-6 h-6 text-orange-500 absolute top-3 left-1/2 transform -translate-x-1/2" />
+                </div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">AI is crafting your perfect plan...</h3>
+                <p className="text-gray-600">Analyzing your profile and generating personalized recommendations</p>
               </div>
             </CardContent>
           </Card>
         ) : currentPlan ? (
           <DailyPlan plan={currentPlan} userProfile={userProfile} />
         ) : (
-          <Card>
-            <CardContent className="text-center py-12">
-              <p className="text-lg text-gray-600">Failed to generate plan. Please try again.</p>
-              <Button 
-                className="mt-4" 
-                onClick={() => handleProfileSubmit(userProfile)}
-              >
-                Retry
-              </Button>
+          <Card className="bg-white shadow-lg">
+            <CardContent className="text-center py-16">
+              <div className="mb-6">
+                <div className="bg-red-100 p-4 rounded-full w-fit mx-auto mb-4">
+                  <Zap className="w-8 h-8 text-red-500" />
+                </div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">Oops! Something went wrong</h3>
+                <p className="text-gray-600 mb-6">We couldn't generate your plan. Let's try again!</p>
+                <Button 
+                  className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white"
+                  onClick={() => handleProfileSubmit(userProfile)}
+                >
+                  Retry Generation
+                </Button>
+              </div>
             </CardContent>
           </Card>
         )}
@@ -461,3 +572,4 @@ IMPORTANT:
 };
 
 export default Index;
+
