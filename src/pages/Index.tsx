@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,6 +5,7 @@ import { Dumbbell, Utensils, Calendar, Download } from "lucide-react";
 import UserProfileForm from "@/components/UserProfileForm";
 import DailyPlan from "@/components/DailyPlan";
 import { UserProfile, FitnessPlan } from "@/types/fitness";
+import { GoogleGenerativeAI } from "@google/generative-ai";
 
 const Index = () => {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
@@ -16,7 +16,7 @@ const Index = () => {
     setUserProfile(profile);
     setIsGeneratingPlan(true);
     
-    // Simulate AI plan generation
+    // Use AI plan generation with Gemini
     try {
       const plan = await generateFitnessPlan(profile);
       setCurrentPlan(plan);
@@ -28,19 +28,78 @@ const Index = () => {
   };
 
   const generateFitnessPlan = async (profile: UserProfile): Promise<FitnessPlan> => {
-    // Simulate AI processing delay
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    // Mock AI-generated plan based on user profile
-    return {
-      id: Date.now().toString(),
-      userId: "user-1",
-      date: new Date().toISOString().split('T')[0],
-      calorieTarget: calculateCalorieTarget(profile),
-      workoutPlan: generateWorkoutPlan(profile),
-      mealPlan: generateMealPlan(profile),
-      createdAt: new Date().toISOString()
-    };
+    const genAI = new GoogleGenerativeAI("AIzaSyCW0E6KFFc2VuKcJSlQjh1p-ANj71_6rBA");
+    const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+
+    const prompt = `
+Create a comprehensive fitness and meal plan for a person with the following profile:
+- Name: ${profile.name}
+- Age: ${profile.age}
+- Gender: ${profile.gender}
+- Height: ${profile.height}cm
+- Weight: ${profile.weight}kg
+- Activity Level: ${profile.activityLevel}
+- Goal: ${profile.goal}
+- Equipment: ${profile.equipment?.join(', ') || 'None'}
+- Dietary Restrictions: ${profile.dietaryRestrictions?.join(', ') || 'None'}
+- Medical Conditions: ${profile.medicalConditions?.join(', ') || 'None'}
+- Workout Duration: ${profile.workoutDuration} minutes
+- Workout Frequency: ${profile.workoutFrequency} days per week
+
+Please provide a detailed response in JSON format with the following structure:
+{
+  "calorieTarget": number,
+  "workoutPlan": {
+    "warmup": [{"exercise": "string", "duration": "string", "description": "string"}],
+    "mainWorkout": [{"exercise": "string", "sets": number, "reps": "string", "rest": "string", "description": "string"}],
+    "cooldown": [{"exercise": "string", "duration": "string", "description": "string"}]
+  },
+  "mealPlan": {
+    "breakfast": {"name": "string", "calories": number, "protein": number, "carbs": number, "fat": number, "ingredients": ["string"], "instructions": "string"},
+    "lunch": {"name": "string", "calories": number, "protein": number, "carbs": number, "fat": number, "ingredients": ["string"], "instructions": "string"},
+    "dinner": {"name": "string", "calories": number, "protein": number, "carbs": number, "fat": number, "ingredients": ["string"], "instructions": "string"},
+    "snacks": [{"name": "string", "calories": number, "protein": number, "carbs": number, "fat": number, "ingredients": ["string"]}]
+  }
+}
+
+Make sure the plan is personalized based on their goals, equipment availability, and dietary restrictions. Calculate accurate calorie targets and macronutrient distributions.
+`;
+
+    try {
+      const result = await model.generateContent(prompt);
+      const response = await result.response;
+      const text = response.text();
+      
+      // Extract JSON from the response
+      const jsonMatch = text.match(/\{[\s\S]*\}/);
+      if (!jsonMatch) {
+        throw new Error("No valid JSON found in response");
+      }
+      
+      const aiPlan = JSON.parse(jsonMatch[0]);
+      
+      return {
+        id: Date.now().toString(),
+        userId: "user-1",
+        date: new Date().toISOString().split('T')[0],
+        calorieTarget: aiPlan.calorieTarget,
+        workoutPlan: aiPlan.workoutPlan,
+        mealPlan: aiPlan.mealPlan,
+        createdAt: new Date().toISOString()
+      };
+    } catch (error) {
+      console.error("AI generation failed, falling back to calculated plan:", error);
+      // Fallback to calculated plan if AI fails
+      return {
+        id: Date.now().toString(),
+        userId: "user-1",
+        date: new Date().toISOString().split('T')[0],
+        calorieTarget: calculateCalorieTarget(profile),
+        workoutPlan: generateWorkoutPlan(profile),
+        mealPlan: generateMealPlan(profile),
+        createdAt: new Date().toISOString()
+      };
+    }
   };
 
   const calculateCalorieTarget = (profile: UserProfile): number => {
