@@ -57,15 +57,19 @@ FITNESS PROFILE:
 - Available Equipment: ${profile.equipment?.length ? profile.equipment.join(', ') : 'No equipment available (bodyweight exercises only)'}
 
 DIETARY INFORMATION:
-- Dietary Restrictions: ${profile.dietaryRestrictions?.length ? profile.dietaryRestrictions.join(', ') : 'No dietary restrictions'}
+- Food Preference: ${profile.foodPreference.replace('_', ' ')} (STRICTLY FOLLOW THIS - NO MEAT IF VEGETARIAN, NO ANIMAL PRODUCTS IF VEGAN)
+- Additional Dietary Restrictions: ${profile.dietaryRestrictions?.length ? profile.dietaryRestrictions.join(', ') : 'No additional dietary restrictions'}
 - Medical Conditions: ${profile.medicalConditions?.length ? profile.medicalConditions.join(', ') : 'No medical conditions reported'}
 
 INSTRUCTIONS:
 1. Calculate accurate calorie needs based on their BMR, activity level, and goal
 2. Design workouts that match their equipment availability and fitness level
-3. Create meals that respect their dietary restrictions and support their goal
-4. Ensure all recommendations are safe and appropriate for their age and condition
-5. Provide specific, actionable guidance
+3. Create meals that STRICTLY respect their food preference (${profile.foodPreference}) and dietary restrictions
+4. For vegetarian: NO meat, fish, or poultry - use eggs, dairy, legumes, nuts for protein
+5. For vegan: NO animal products at all - use plant-based proteins only
+6. For non-vegetarian: Include lean meats, fish, eggs, and dairy
+7. Ensure all recommendations are safe and appropriate for their age and condition
+8. Provide specific, actionable guidance with proper portion sizes
 
 Please provide a detailed response in VALID JSON format with this EXACT structure:
 {
@@ -84,18 +88,22 @@ Please provide a detailed response in VALID JSON format with this EXACT structur
 }
 
 IMPORTANT: 
+- STRICTLY follow the food preference (${profile.foodPreference})
 - Ensure calories from all meals add up close to the target
 - Adjust protein intake based on their goal (higher for muscle building)
 - Consider their activity level for carb timing
 - Respect all dietary restrictions completely
 - Make workouts challenging but appropriate for their fitness level
+- Provide realistic portion sizes and cooking instructions
 `;
 
     try {
-      console.log("Generating AI plan for user:", profile.name);
+      console.log("Generating AI plan for user:", profile.name, "with food preference:", profile.foodPreference);
       const result = await model.generateContent(prompt);
       const response = await result.response;
       const text = response.text();
+      
+      console.log("AI Response received:", text.substring(0, 200) + "...");
       
       const jsonMatch = text.match(/\{[\s\S]*\}/);
       if (!jsonMatch) {
@@ -103,6 +111,7 @@ IMPORTANT:
       }
       
       const aiPlan = JSON.parse(jsonMatch[0]);
+      console.log("AI Plan parsed successfully:", aiPlan);
       
       return {
         id: Date.now().toString(),
@@ -199,8 +208,8 @@ IMPORTANT:
   };
 
   const generateMealPlan = (profile: UserProfile) => {
-    const isVegetarian = profile.dietaryRestrictions?.includes('vegetarian');
-    const isVegan = profile.dietaryRestrictions?.includes('vegan');
+    const isVegan = profile.foodPreference === 'vegan';
+    const isVegetarian = profile.foodPreference === 'vegetarian' || isVegan;
     
     if (isVegan) {
       return {
@@ -254,22 +263,22 @@ IMPORTANT:
           instructions: "Layer yogurt, berries, and granola in a bowl. Drizzle with honey and top with nuts."
         },
         lunch: {
-          name: "Caprese Sandwich with Side Salad",
+          name: "Paneer Tikka with Quinoa",
           calories: 520,
-          protein: 22,
+          protein: 28,
           carbs: 55,
-          fat: 25,
-          ingredients: ["2 slices whole grain bread", "Fresh mozzarella", "Tomato slices", "Fresh basil", "Olive oil", "Mixed green salad"],
-          instructions: "Layer mozzarella, tomato, and basil on bread. Drizzle with olive oil. Serve with side salad."
+          fat: 18,
+          ingredients: ["150g paneer cubes", "1 cup cooked quinoa", "Mixed bell peppers", "Yogurt marinade", "Indian spices"],
+          instructions: "Marinate paneer in yogurt and spices. Grill with vegetables. Serve over quinoa."
         },
         dinner: {
-          name: "Vegetable Stir-fry with Tofu",
+          name: "Vegetable Dal with Roti",
           calories: 450,
           protein: 20,
-          carbs: 50,
-          fat: 18,
-          ingredients: ["6 oz firm tofu", "Mixed vegetables", "2 tbsp olive oil", "1 cup brown rice", "Soy sauce", "Ginger", "Garlic"],
-          instructions: "Stir-fry tofu and vegetables with oil, soy sauce, ginger, and garlic. Serve over brown rice."
+          carbs: 65,
+          fat: 12,
+          ingredients: ["1 cup mixed dal", "2 whole wheat rotis", "Mixed vegetables", "Turmeric", "Cumin", "Fresh coriander"],
+          instructions: "Cook dal with vegetables and spices. Serve hot with freshly made rotis."
         },
         snacks: [
           {
@@ -299,7 +308,7 @@ IMPORTANT:
           protein: 35,
           carbs: 25,
           fat: 25,
-          ingredients: ["6 oz grilled chicken breast", "Mixed greens", "Cherry tomatoes", "Cucumber", "1/4 avocado", "2 tbsp olive oil vinaigrette"],
+          ingredients: ["150g grilled chicken breast", "Mixed greens", "Cherry tomatoes", "Cucumber", "1/4 avocado", "2 tbsp olive oil vinaigrette"],
           instructions: "Slice grilled chicken and serve over mixed greens with vegetables and dressing."
         },
         dinner: {
@@ -308,7 +317,7 @@ IMPORTANT:
           protein: 32,
           carbs: 45,
           fat: 22,
-          ingredients: ["6 oz salmon fillet", "1 medium roasted sweet potato", "Steamed broccoli", "1 tbsp olive oil", "Lemon", "Herbs"],
+          ingredients: ["150g salmon fillet", "1 medium roasted sweet potato", "Steamed broccoli", "1 tbsp olive oil", "Lemon", "Herbs"],
           instructions: "Bake salmon with lemon and herbs. Serve with roasted sweet potato and steamed broccoli."
         },
         snacks: [

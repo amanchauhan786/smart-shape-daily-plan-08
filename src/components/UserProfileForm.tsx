@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -28,6 +27,7 @@ const UserProfileForm = ({ onSubmit }: UserProfileFormProps) => {
       goal: "maintain_weight",
       equipment: [],
       dietaryRestrictions: [],
+      foodPreference: "non_vegetarian",
       medicalConditions: [],
       workoutDuration: 45,
       workoutFrequency: 3
@@ -35,6 +35,7 @@ const UserProfileForm = ({ onSubmit }: UserProfileFormProps) => {
   });
 
   const handleSubmit = (data: UserProfile) => {
+    console.log("Submitting user profile to AI:", data);
     onSubmit(data);
   };
 
@@ -52,8 +53,7 @@ const UserProfileForm = ({ onSubmit }: UserProfileFormProps) => {
   ];
 
   const dietaryOptions = [
-    "Vegetarian", "Vegan", "Gluten-free", "Dairy-free", 
-    "Keto", "Paleo", "Low-carb", "High-protein", "None"
+    "Gluten-free", "Dairy-free", "Keto", "Paleo", "Low-carb", "High-protein", "None"
   ];
 
   const toggleArrayItem = (array: string[], item: string, setter: (value: string[]) => void) => {
@@ -337,8 +337,29 @@ const UserProfileForm = ({ onSubmit }: UserProfileFormProps) => {
                 <div className="text-center mb-6">
                   <Utensils className="w-12 h-12 mx-auto text-red-600 mb-2" />
                   <h3 className="text-xl font-semibold">Dietary Preferences</h3>
-                  <p className="text-sm text-gray-600">Select any dietary restrictions or preferences</p>
+                  <p className="text-sm text-gray-600">Tell us about your food preferences</p>
                 </div>
+                
+                <FormField
+                  control={form.control}
+                  name="foodPreference"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Food Preference</FormLabel>
+                      <FormControl>
+                        <select 
+                          className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                          {...field}
+                        >
+                          <option value="non_vegetarian">Non-Vegetarian</option>
+                          <option value="vegetarian">Vegetarian</option>
+                          <option value="vegan">Vegan</option>
+                        </select>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                 
                 <div className="grid grid-cols-2 gap-3">
                   {dietaryOptions.map((diet) => (

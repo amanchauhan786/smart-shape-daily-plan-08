@@ -9,6 +9,7 @@ export interface UserProfile {
   goal: 'lose_weight' | 'maintain_weight' | 'gain_weight' | 'build_muscle';
   equipment?: string[];
   dietaryRestrictions?: string[];
+  foodPreference: 'vegetarian' | 'non_vegetarian' | 'vegan';
   medicalConditions?: string[];
   workoutDuration: number; // in minutes
   workoutFrequency: number; // days per week
