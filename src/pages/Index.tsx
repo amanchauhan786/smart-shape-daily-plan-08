@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -31,24 +32,39 @@ const Index = () => {
 
   const generateFitnessPlan = async (profile: UserProfile): Promise<FitnessPlan> => {
     const genAI = new GoogleGenerativeAI("AIzaSyCW0E6KFFc2VuKcJSlQjh1p-ANj71_6rBA");
-    const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 
+    // Create detailed prompt with ALL user information
     const prompt = `
-Create a comprehensive fitness and meal plan for a person with the following profile:
-- Name: ${profile.name}
-- Age: ${profile.age}
-- Gender: ${profile.gender}
-- Height: ${profile.height}cm
-- Weight: ${profile.weight}kg
-- Activity Level: ${profile.activityLevel}
-- Goal: ${profile.goal}
-- Equipment: ${profile.equipment?.join(', ') || 'None'}
-- Dietary Restrictions: ${profile.dietaryRestrictions?.join(', ') || 'None'}
-- Medical Conditions: ${profile.medicalConditions?.join(', ') || 'None'}
-- Workout Duration: ${profile.workoutDuration} minutes
-- Workout Frequency: ${profile.workoutFrequency} days per week
+You are a professional fitness trainer and nutritionist. Create a comprehensive, personalized fitness and meal plan based on the following detailed user profile:
 
-Please provide a detailed response in JSON format with the following structure:
+PERSONAL INFORMATION:
+- Name: ${profile.name}
+- Age: ${profile.age} years old
+- Gender: ${profile.gender}
+- Height: ${profile.height} cm
+- Weight: ${profile.weight} kg
+- BMI: ${(profile.weight / ((profile.height / 100) ** 2)).toFixed(1)}
+
+FITNESS PROFILE:
+- Current Activity Level: ${profile.activityLevel.replace('_', ' ')}
+- Primary Goal: ${profile.goal.replace('_', ' ')}
+- Preferred Workout Duration: ${profile.workoutDuration} minutes per session
+- Workout Frequency: ${profile.workoutFrequency} days per week
+- Available Equipment: ${profile.equipment?.length ? profile.equipment.join(', ') : 'No equipment available (bodyweight exercises only)'}
+
+DIETARY INFORMATION:
+- Dietary Restrictions: ${profile.dietaryRestrictions?.length ? profile.dietaryRestrictions.join(', ') : 'No dietary restrictions'}
+- Medical Conditions: ${profile.medicalConditions?.length ? profile.medicalConditions.join(', ') : 'No medical conditions reported'}
+
+INSTRUCTIONS:
+1. Calculate accurate calorie needs based on their BMR, activity level, and goal
+2. Design workouts that match their equipment availability and fitness level
+3. Create meals that respect their dietary restrictions and support their goal
+4. Ensure all recommendations are safe and appropriate for their age and condition
+5. Provide specific, actionable guidance
+
+Please provide a detailed response in VALID JSON format with this EXACT structure:
 {
   "calorieTarget": number,
   "workoutPlan": {
@@ -64,13 +80,34 @@ Please provide a detailed response in JSON format with the following structure:
   }
 }
 
-Make sure the plan is personalized based on their goals, equipment availability, and dietary restrictions. Calculate accurate calorie targets and macronutrient distributions.
+IMPORTANT: 
+- Ensure calories from all meals add up close to the target
+- Adjust protein intake based on their goal (higher for muscle building)
+- Consider their activity level for carb timing
+- Respect all dietary restrictions completely
+- Make workouts challenging but appropriate for their fitness level
 `;
 
     try {
+      console.log("Generating AI plan for user:", profile.name);
+      console.log("User details being sent to AI:", {
+        age: profile.age,
+        gender: profile.gender,
+        goal: profile.goal,
+        activityLevel: profile.activityLevel,
+        equipment: profile.equipment,
+        dietaryRestrictions: profile.dietaryRestrictions,
+        workoutPreferences: {
+          duration: profile.workoutDuration,
+          frequency: profile.workoutFrequency
+        }
+      });
+
       const result = await model.generateContent(prompt);
       const response = await result.response;
       const text = response.text();
+      
+      console.log("AI Response received:", text.substring(0, 200) + "...");
       
       // Extract JSON from the response
       const jsonMatch = text.match(/\{[\s\S]*\}/);
@@ -79,6 +116,11 @@ Make sure the plan is personalized based on their goals, equipment availability,
       }
       
       const aiPlan = JSON.parse(jsonMatch[0]);
+      console.log("AI Plan parsed successfully:", {
+        calorieTarget: aiPlan.calorieTarget,
+        workoutExercises: aiPlan.workoutPlan.mainWorkout.length,
+        mealsIncluded: Object.keys(aiPlan.mealPlan).length
+      });
       
       return {
         id: Date.now().toString(),
