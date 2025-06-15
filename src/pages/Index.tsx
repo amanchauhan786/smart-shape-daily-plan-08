@@ -339,9 +339,13 @@ IMPORTANT:
     
     setIsGeneratingPDF(true);
     try {
+      console.log("Starting PDF generation for mobile...");
       await PDFService.generateFitnessPlanPDF(currentPlan, userProfile);
+      console.log("PDF generated successfully on mobile");
     } catch (error) {
-      console.error("Error generating PDF:", error);
+      console.error("Error generating PDF on mobile:", error);
+      // Show user-friendly error message
+      alert("Unable to download PDF. Please try again or use a desktop browser for better compatibility.");
     } finally {
       setIsGeneratingPDF(false);
     }
@@ -353,7 +357,7 @@ IMPORTANT:
       <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 animate-fade-in">
         {/* Hero Section */}
         <div className="relative overflow-hidden min-h-screen flex items-center">
-          <div className="absolute inset-0 bg-black/40"></div>
+          <div className="absolute inset-0 bg-black/50"></div>
           <div 
             className="absolute inset-0 bg-cover bg-center bg-no-repeat"
             style={{
@@ -361,104 +365,108 @@ IMPORTANT:
             }}
           ></div>
           
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-20">
-            <div className="text-center mb-12 sm:mb-16">
-              <div className="flex flex-col sm:flex-row justify-center items-center mb-6 sm:mb-8 animate-scale-in">
-                <div className="bg-gradient-to-r from-orange-500 to-red-500 p-3 sm:p-4 rounded-full mb-4 sm:mb-0 sm:mr-4 shadow-glow">
-                  <Dumbbell className="w-8 h-8 sm:w-12 sm:h-12 text-white" />
+          <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-20">
+            <div className="text-center mb-8 sm:mb-12 lg:mb-16">
+              <div className="flex flex-col items-center mb-6 sm:mb-8 animate-scale-in">
+                <div className="bg-gradient-to-r from-orange-500 to-red-500 p-3 sm:p-4 rounded-full mb-4 shadow-glow">
+                  <Dumbbell className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-white" />
                 </div>
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent leading-tight">
                   FitForge AI
                 </h1>
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 sm:mb-8 leading-tight px-4">
-                Transform Your Body with<br />
-                <span className="text-gradient">AI-Powered Fitness</span>
-              </h2>
-              <p className="text-lg sm:text-xl text-gray-200 max-w-3xl mx-auto leading-relaxed mb-8 sm:mb-12 px-4">
-                Get personalized workout routines and meal plans designed by artificial intelligence 
-                to help you achieve your fitness goals faster than ever before.
-              </p>
               
-              {/* CTA Button */}
+              <div className="space-y-4 sm:space-y-6 mb-8 sm:mb-12">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white leading-tight px-2">
+                  Transform Your Body with
+                  <br className="hidden sm:block" />
+                  <span className="text-gradient block sm:inline"> AI-Powered Fitness</span>
+                </h2>
+                <p className="text-base sm:text-lg lg:text-xl text-gray-200 max-w-3xl mx-auto leading-relaxed px-4">
+                  Get personalized workout routines and meal plans designed by artificial intelligence 
+                  to help you achieve your fitness goals faster than ever before.
+                </p>
+              </div>
+              
+              {/* CTA Button - Improved for mobile */}
               <div className="flex flex-col items-center gap-4 sm:gap-6 px-4">
                 <Button 
                   size="lg"
                   onClick={handleGetStarted}
-                  className="w-full sm:w-auto bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white text-lg px-8 sm:px-12 py-4 sm:py-6 rounded-full shadow-2xl hover:shadow-glow transition-all duration-300 transform hover:scale-105 animate-pulse min-h-[60px] sm:min-h-[72px]"
+                  className="w-full max-w-md sm:w-auto bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white text-base sm:text-lg font-semibold px-6 sm:px-8 lg:px-12 py-4 sm:py-5 lg:py-6 rounded-full shadow-2xl hover:shadow-glow transition-all duration-300 transform hover:scale-105 animate-pulse min-h-[56px] sm:min-h-[64px] lg:min-h-[72px]"
                 >
-                  <Play className="w-5 h-5 sm:w-6 sm:h-6 mr-2 sm:mr-3" />
-                  Start Your Transformation Today
-                  <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 ml-2 sm:ml-3" />
+                  <Play className="w-5 h-5 sm:w-6 sm:h-6 mr-2 flex-shrink-0" />
+                  <span className="truncate">Start Your Transformation Today</span>
+                  <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 ml-2 flex-shrink-0" />
                 </Button>
                 <p className="text-gray-300 text-sm flex items-center">
-                  <CheckCircle className="w-4 h-4 mr-2 text-green-400" />
+                  <CheckCircle className="w-4 h-4 mr-2 text-green-400 flex-shrink-0" />
                   Free • No Credit Card Required
                 </p>
               </div>
             </div>
             
-            {/* Feature Highlights */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-12 sm:mb-16 px-4">
+            {/* Feature Highlights - Mobile optimized */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 mb-8 sm:mb-12 lg:mb-16 px-2 sm:px-4">
               <Card className="bg-white/10 backdrop-blur-lg border-white/20 hover:bg-white/20 transition-all duration-500 transform hover:scale-105 hover:shadow-2xl">
-                <CardHeader className="text-center pb-4">
-                  <div className="bg-gradient-to-r from-blue-500 to-cyan-500 p-3 sm:p-4 rounded-full w-fit mx-auto mb-4">
-                    <Target className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
+                <CardHeader className="text-center pb-4 p-4 sm:p-6">
+                  <div className="bg-gradient-to-r from-blue-500 to-cyan-500 p-3 sm:p-4 rounded-full w-fit mx-auto mb-3 sm:mb-4">
+                    <Target className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-white" />
                   </div>
-                  <CardTitle className="text-white text-lg sm:text-xl">Personalized Plans</CardTitle>
-                  <CardDescription className="text-gray-300 text-sm sm:text-base">
+                  <CardTitle className="text-white text-lg sm:text-xl leading-tight">Personalized Plans</CardTitle>
+                  <CardDescription className="text-gray-300 text-sm sm:text-base leading-relaxed">
                     AI analyzes your profile to create custom workouts and nutrition plans
                   </CardDescription>
                 </CardHeader>
               </Card>
               
               <Card className="bg-white/10 backdrop-blur-lg border-white/20 hover:bg-white/20 transition-all duration-500 transform hover:scale-105 hover:shadow-2xl">
-                <CardHeader className="text-center pb-4">
-                  <div className="bg-gradient-to-r from-green-500 to-emerald-500 p-3 sm:p-4 rounded-full w-fit mx-auto mb-4">
-                    <Zap className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
+                <CardHeader className="text-center pb-4 p-4 sm:p-6">
+                  <div className="bg-gradient-to-r from-green-500 to-emerald-500 p-3 sm:p-4 rounded-full w-fit mx-auto mb-3 sm:mb-4">
+                    <Zap className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-white" />
                   </div>
-                  <CardTitle className="text-white text-lg sm:text-xl">Instant Results</CardTitle>
-                  <CardDescription className="text-gray-300 text-sm sm:text-base">
+                  <CardTitle className="text-white text-lg sm:text-xl leading-tight">Instant Results</CardTitle>
+                  <CardDescription className="text-gray-300 text-sm sm:text-base leading-relaxed">
                     Get your complete fitness plan generated in seconds with AI power
                   </CardDescription>
                 </CardHeader>
               </Card>
               
-              <Card className="bg-white/10 backdrop-blur-lg border-white/20 hover:bg-white/20 transition-all duration-500 transform hover:scale-105 hover:shadow-2xl md:col-span-1 col-span-1">
-                <CardHeader className="text-center pb-4">
-                  <div className="bg-gradient-to-r from-purple-500 to-pink-500 p-3 sm:p-4 rounded-full w-fit mx-auto mb-4">
-                    <Trophy className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
+              <Card className="bg-white/10 backdrop-blur-lg border-white/20 hover:bg-white/20 transition-all duration-500 transform hover:scale-105 hover:shadow-2xl sm:col-span-2 lg:col-span-1">
+                <CardHeader className="text-center pb-4 p-4 sm:p-6">
+                  <div className="bg-gradient-to-r from-purple-500 to-pink-500 p-3 sm:p-4 rounded-full w-fit mx-auto mb-3 sm:mb-4">
+                    <Trophy className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-white" />
                   </div>
-                  <CardTitle className="text-white text-lg sm:text-xl">Proven Success</CardTitle>
-                  <CardDescription className="text-gray-300 text-sm sm:text-base">
+                  <CardTitle className="text-white text-lg sm:text-xl leading-tight">Proven Success</CardTitle>
+                  <CardDescription className="text-gray-300 text-sm sm:text-base leading-relaxed">
                     Join thousands who achieved their goals with our AI coaching
                   </CardDescription>
                 </CardHeader>
               </Card>
             </div>
 
-            {/* Stats Section */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-12 text-center px-4">
+            {/* Stats Section - Mobile optimized */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 lg:gap-12 text-center px-4">
               <div className="animate-fade-in">
-                <div className="bg-gradient-to-r from-orange-500 to-red-500 p-4 sm:p-6 rounded-full w-fit mx-auto mb-4 sm:mb-6 shadow-glow">
-                  <Trophy className="w-8 h-8 sm:w-12 sm:h-12 text-white" />
+                <div className="bg-gradient-to-r from-orange-500 to-red-500 p-4 sm:p-5 lg:p-6 rounded-full w-fit mx-auto mb-3 sm:mb-4 lg:mb-6 shadow-glow">
+                  <Trophy className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-white" />
                 </div>
-                <h3 className="text-3xl sm:text-4xl font-bold text-white mb-2 sm:mb-3">10,000+</h3>
-                <p className="text-gray-300 text-base sm:text-lg">Success Stories</p>
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-2 sm:mb-3">10,000+</h3>
+                <p className="text-gray-300 text-sm sm:text-base lg:text-lg">Success Stories</p>
               </div>
               <div className="animate-fade-in">
-                <div className="bg-gradient-to-r from-blue-500 to-cyan-500 p-4 sm:p-6 rounded-full w-fit mx-auto mb-4 sm:mb-6 shadow-glow">
-                  <Clock className="w-8 h-8 sm:w-12 sm:h-12 text-white" />
+                <div className="bg-gradient-to-r from-blue-500 to-cyan-500 p-4 sm:p-5 lg:p-6 rounded-full w-fit mx-auto mb-3 sm:mb-4 lg:mb-6 shadow-glow">
+                  <Clock className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-white" />
                 </div>
-                <h3 className="text-3xl sm:text-4xl font-bold text-white mb-2 sm:mb-3">24/7</h3>
-                <p className="text-gray-300 text-base sm:text-lg">AI Availability</p>
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-2 sm:mb-3">24/7</h3>
+                <p className="text-gray-300 text-sm sm:text-base lg:text-lg">AI Availability</p>
               </div>
               <div className="animate-fade-in">
-                <div className="bg-gradient-to-r from-green-500 to-emerald-500 p-4 sm:p-6 rounded-full w-fit mx-auto mb-4 sm:mb-6 shadow-glow">
-                  <Target className="w-8 h-8 sm:w-12 sm:h-12 text-white" />
+                <div className="bg-gradient-to-r from-green-500 to-emerald-500 p-4 sm:p-5 lg:p-6 rounded-full w-fit mx-auto mb-3 sm:mb-4 lg:mb-6 shadow-glow">
+                  <Target className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-white" />
                 </div>
-                <h3 className="text-3xl sm:text-4xl font-bold text-white mb-2 sm:mb-3">95%</h3>
-                <p className="text-gray-300 text-base sm:text-lg">Goal Achievement</p>
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-2 sm:mb-3">95%</h3>
+                <p className="text-gray-300 text-sm sm:text-base lg:text-lg">Goal Achievement</p>
               </div>
             </div>
           </div>
@@ -531,10 +539,10 @@ IMPORTANT:
   // Plan Step
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 animate-fade-in">
-      {/* Header */}
+      {/* Header - Mobile optimized */}
       <div className="bg-white shadow-lg border-b sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 lg:py-6">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4">
             <div className="flex items-center">
               <div className="bg-gradient-to-r from-orange-500 to-red-500 p-1.5 sm:p-2 rounded-lg mr-2 sm:mr-3">
                 <Dumbbell className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
@@ -551,18 +559,18 @@ IMPORTANT:
               <Button 
                 variant="outline" 
                 onClick={() => setCurrentStep('form')}
-                className="border-gray-300 hover:bg-gray-50 text-sm px-4 py-2 w-full sm:w-auto"
+                className="border-gray-300 hover:bg-gray-50 text-sm px-3 sm:px-4 py-2 w-full sm:w-auto"
               >
                 Edit Profile
               </Button>
               {currentPlan && (
                 <Button 
-                  className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white flex items-center justify-center gap-2 text-sm px-4 py-2 w-full sm:w-auto"
+                  className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white flex items-center justify-center gap-2 text-sm px-3 sm:px-4 py-2 w-full sm:w-auto min-h-[40px]"
                   onClick={handleDownloadPDF}
                   disabled={isGeneratingPDF}
                 >
-                  <Download className="w-4 h-4" />
-                  {isGeneratingPDF ? 'Generating...' : 'Download Plan'}
+                  <Download className="w-4 h-4 flex-shrink-0" />
+                  <span className="truncate">{isGeneratingPDF ? 'Generating...' : 'Download Plan'}</span>
                 </Button>
               )}
             </div>
@@ -570,22 +578,22 @@ IMPORTANT:
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <div className="mb-6 sm:mb-8">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Your Personalized Plan</h2>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
+        <div className="mb-4 sm:mb-6 lg:mb-8">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2 leading-tight">Your Personalized Plan</h2>
           <p className="text-gray-600 text-sm sm:text-base">Customized for {userProfile?.name} • Generated by AI</p>
         </div>
 
         {isGeneratingPlan ? (
           <Card className="bg-white/95 backdrop-blur-lg shadow-2xl border-0">
-            <CardContent className="flex items-center justify-center py-12 sm:py-20 px-4">
+            <CardContent className="flex items-center justify-center py-12 sm:py-16 lg:py-20 px-4">
               <div className="text-center">
                 <div className="relative mb-6 sm:mb-8">
                   <div className="animate-spin w-12 h-12 sm:w-16 sm:h-16 border-4 border-orange-200 border-t-orange-500 rounded-full mx-auto"></div>
                   <Zap className="w-6 h-6 sm:w-8 sm:h-8 text-orange-500 absolute top-3 sm:top-4 left-1/2 transform -translate-x-1/2" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 sm:mb-4">AI is crafting your perfect plan...</h3>
-                <p className="text-gray-600 text-base sm:text-lg">Analyzing your profile and generating personalized recommendations</p>
+                <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 sm:mb-4 leading-tight">AI is crafting your perfect plan...</h3>
+                <p className="text-gray-600 text-base sm:text-lg leading-relaxed">Analyzing your profile and generating personalized recommendations</p>
               </div>
             </CardContent>
           </Card>
@@ -593,13 +601,13 @@ IMPORTANT:
           <DailyPlan plan={currentPlan} userProfile={userProfile!} />
         ) : (
           <Card className="bg-white/95 backdrop-blur-lg shadow-2xl border-0">
-            <CardContent className="text-center py-12 sm:py-20 px-4">
+            <CardContent className="text-center py-12 sm:py-16 lg:py-20 px-4">
               <div className="mb-6 sm:mb-8">
                 <div className="bg-red-100 p-4 sm:p-6 rounded-full w-fit mx-auto mb-4 sm:mb-6">
                   <Zap className="w-8 h-8 sm:w-12 sm:h-12 text-red-500" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 sm:mb-4">Oops! Something went wrong</h3>
-                <p className="text-gray-600 mb-6 sm:mb-8 text-base sm:text-lg">We couldn't generate your plan. Let's try again!</p>
+                <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 sm:mb-4 leading-tight">Oops! Something went wrong</h3>
+                <p className="text-gray-600 mb-6 sm:mb-8 text-base sm:text-lg leading-relaxed">We couldn't generate your plan. Let's try again!</p>
                 <Button 
                   size="lg"
                   className="w-full sm:w-auto bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white px-6 sm:px-8 py-3"
