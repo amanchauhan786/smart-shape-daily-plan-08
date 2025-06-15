@@ -6,11 +6,13 @@ import UserProfileForm from "@/components/UserProfileForm";
 import DailyPlan from "@/components/DailyPlan";
 import { UserProfile, FitnessPlan } from "@/types/fitness";
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import { PDFService } from "@/services/pdfService";
 
 const Index = () => {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [currentPlan, setCurrentPlan] = useState<FitnessPlan | null>(null);
   const [isGeneratingPlan, setIsGeneratingPlan] = useState(false);
+  const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
 
   const handleProfileSubmit = async (profile: UserProfile) => {
     setUserProfile(profile);
@@ -303,6 +305,19 @@ Make sure the plan is personalized based on their goals, equipment availability,
     }
   };
 
+  const handleDownloadPDF = async () => {
+    if (!currentPlan || !userProfile) return;
+    
+    setIsGeneratingPDF(true);
+    try {
+      await PDFService.generateFitnessPlanPDF(currentPlan, userProfile);
+    } catch (error) {
+      console.error("Error generating PDF:", error);
+    } finally {
+      setIsGeneratingPDF(false);
+    }
+  };
+
   if (!userProfile) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
@@ -361,9 +376,13 @@ Make sure the plan is personalized based on their goals, equipment availability,
               Edit Profile
             </Button>
             {currentPlan && (
-              <Button className="flex items-center gap-2">
+              <Button 
+                className="flex items-center gap-2"
+                onClick={handleDownloadPDF}
+                disabled={isGeneratingPDF}
+              >
                 <Download className="w-4 h-4" />
-                Download PDF
+                {isGeneratingPDF ? 'Generating PDF...' : 'Download PDF'}
               </Button>
             )}
           </div>
