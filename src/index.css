@@ -88,6 +88,7 @@
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
     font-feature-settings: 'cv11', 'ss01';
     font-variation-settings: 'opsz' 32;
+    overflow-x: hidden;
   }
 }
 
@@ -166,5 +167,88 @@
   .card-hover:hover {
     transform: translateY(-8px);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Mobile optimized touch targets */
+  @media (max-width: 768px) {
+    .touch-target {
+      min-height: 48px;
+      min-width: 48px;
+    }
+    
+    /* Better spacing for mobile */
+    .mobile-spacing {
+      @apply px-4 py-2;
+    }
+    
+    /* Mobile-friendly cards */
+    .mobile-card {
+      @apply mx-4 rounded-xl;
+    }
+    
+    /* Prevent text from being too small on mobile */
+    .mobile-text {
+      font-size: max(16px, 1rem);
+    }
+  }
+
+  /* Improved mobile form styling */
+  @media (max-width: 640px) {
+    input, select, textarea {
+      font-size: 16px !important; /* Prevents zoom on iOS */
+    }
+    
+    /* Stack buttons vertically on mobile */
+    .mobile-button-stack {
+      @apply flex flex-col gap-3 w-full;
+    }
+    
+    .mobile-button-stack button {
+      @apply w-full justify-center;
+    }
+  }
+
+  /* Safe area for mobile devices with notch */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Improved mobile scrolling */
+  .mobile-scroll {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+}
+
+/* Mobile-first responsive design improvements */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: clamp(2rem, 8vw, 3rem);
+    line-height: 1.2;
+  }
+  
+  .hero-subtitle {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    line-height: 1.3;
+  }
+  
+  .mobile-padding {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Better mobile menu and navigation */
+@media (max-width: 640px) {
+  .mobile-nav {
+    @apply fixed bottom-0 left-0 right-0 bg-white border-t shadow-lg z-50;
+  }
+  
+  .mobile-nav-item {
+    @apply flex-1 py-3 px-2 text-center border-r last:border-r-0;
   }
 }
