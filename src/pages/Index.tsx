@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Dumbbell, Utensils, Calendar, Download, Zap, Target, Trophy, Clock, ArrowRight, Play, CheckCircle, Menu, X } from "lucide-react";
 import UserProfileForm from "@/components/UserProfileForm";
 import DailyPlan from "@/components/DailyPlan";
+import Footer from "@/components/Footer";
 import { UserProfile, FitnessPlan } from "@/types/fitness";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { PDFService } from "@/services/pdfService";
@@ -471,6 +472,7 @@ IMPORTANT:
             </div>
           </div>
         </div>
+        <Footer />
       </div>
     );
   }
@@ -532,6 +534,7 @@ IMPORTANT:
             </Card>
           </div>
         </div>
+        <Footer />
       </div>
     );
   }
@@ -621,6 +624,7 @@ IMPORTANT:
           </Card>
         )}
       </div>
+      <Footer />
     </div>
   );
 };
