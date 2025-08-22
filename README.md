@@ -1,73 +1,98 @@
-# Welcome to your Lovable project
+<img width="1881" height="762" alt="image" src="https://github.com/user-attachments/assets/4b36b162-cc70-4e48-8ff7-7787ccafb429" />
+<img width="1406" height="708" alt="image" src="https://github.com/user-attachments/assets/f7007d29-3251-4c35-aa62-08a310d13c8a" />
+<img width="1800" height="811" alt="image" src="https://github.com/user-attachments/assets/3116a88d-a30c-47b5-9ea4-cc4bf828d173" />
 
-## Project info
 
-**URL**: https://lovable.dev/projects/95187fdc-ea74-486f-9417-527df3844d3d
+---
 
-## How can I edit this code?
+# Smart Shape - Gym & Fitness Website Template
 
-There are several ways of editing your application.
+This project is a modern, multi-page front-end template for a gym, fitness center, or personal trainer. It's designed to be visually engaging and provide all the necessary information for potential clients, from class schedules to services offered.
 
-**Use Lovable**
+https://smart-shape-daily-plan-08.vercel.app/
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/95187fdc-ea74-486f-9417-527df3844d3d) and start prompting.
+🖼️ Preview Screenshots
+Here are a few snapshots of the key pages from the website design.
 
-Changes made via Lovable will be committed automatically to this repo.
+1. Homepage
+2. Schedule Page
 
-**Use your preferred IDE**
+📋 Table of Contents
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+* Features
+* Tech Stack
+* How to View
+* Project Structure
+* Customization
+* License
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+✨ Features
+Comprehensive Multi-Page Layout: Includes all essential pages for a fitness business:
 
-Follow these steps:
+* Home
+* About Us
+* Services
+* Class Schedule
+* Image Gallery
+* Contact
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+Fully Responsive: The design adapts flawlessly to desktops, tablets, and mobile phones.
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+Detailed Schedule: A dedicated page to display weekly class schedules in a clear, easy-to-read format.
 
-# Step 3: Install the necessary dependencies.
-npm i
+Visual Gallery: A gallery page to showcase the gym's facilities, trainers, and members.
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+Modern UI/UX: A clean and energetic design that motivates and informs users.
+
+🛠️ Tech Stack
+This is a front-end project built with fundamental web technologies:
+
+* HTML5: For the structure and content of the web pages.
+* CSS3: For all styling, layout, and responsive design.
+* JavaScript: For interactive elements and client-side functionality.
+
+🚀 How to View
+This is a static website, so you can view it locally without any complex setup:
+
+Clone the repository:
+
+```bash
+git clone https://github.com/amanchauhan786/smart-shape-daily-plan-08.git
 ```
 
-**Edit a file directly in GitHub**
+Navigate to the project directory:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```bash
+cd smart-shape-daily-plan-08
+```
 
-**Use GitHub Codespaces**
+Open `index.html` in your browser:
+Simply double-click the index.html file, or right-click and choose "Open with" your favorite web browser.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+📁 Project Structure
+The project files are organized in a clear and standard way:
 
-## What technologies are used for this project?
+```
+smart-shape-daily-plan-08/
+├── index.html      # The main landing page
+├── about.html      # About Us page
+├── services.html   # Services page
+├── schedule.html   # Class Schedule page
+├── gallery.html    # Image Gallery page
+├── contact.html    # Contact page
+└── assets/
+    ├── css/
+    ├── js/
+    └── images/
+```
 
-This project is built with:
+🎨 Customization
+You can easily customize this template to fit your gym's brand:
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+* Content: Edit the text, class times, and images in the .html files.
+* Styling: Modify colors, fonts, and layouts in the assets/css/ directory.
+* Functionality: Add new interactive features in the assets/js/ directory.
 
-## How can I deploy this project?
+📄 License
+This project is open-source. You are free to use and modify it for personal or commercial projects. Consider adding a MIT License to your repository.
 
-Simply open [Lovable](https://lovable.dev/projects/95187fdc-ea74-486f-9417-527df3844d3d) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
